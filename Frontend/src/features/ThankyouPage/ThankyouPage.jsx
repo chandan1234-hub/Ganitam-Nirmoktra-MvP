@@ -1,6 +1,3 @@
-import React from "react";
-
-
 const ThankyouPage = () => {
   return (
     <div className="w-screen h-screen bg-green-600 text-white flex flex-col items-center justify-center">
