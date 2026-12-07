@@ -11,16 +11,13 @@ const AppLayout = () => {
     const [isRouteLoading, setIsRouteLoading] = useState(true);
 
     useEffect(() => {
-        setIsRouteLoading(true);
+        const frame = window.requestAnimationFrame(() => setIsRouteLoading(true));
         const timer = window.setTimeout(() => setIsRouteLoading(false), 220);
-        return () => window.clearTimeout(timer);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.clearTimeout(timer);
+        };
     }, [location.pathname]);
-
-    useEffect(() => {
-        if (navigation.state === 'loading') {
-            setIsRouteLoading(true);
-        }
-    }, [navigation.state]);
 
     if (isRouteLoading || navigation.state === 'loading') return <Loader />;
 
