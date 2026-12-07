@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const AnimatedText = ({ text, className, wordClass }) => {
     return (
         <div className={`flex flex-wrap gap-x-[0.25em] ${className}`}>
