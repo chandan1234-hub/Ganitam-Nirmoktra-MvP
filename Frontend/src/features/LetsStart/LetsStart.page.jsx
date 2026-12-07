@@ -46,8 +46,8 @@ import {
   SidebarTrigger,
   SidebarHeader,
   SidebarFooter,
-  useSidebar,
 } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 
 import {
   DropdownMenu,
@@ -59,22 +59,55 @@ import {
 const USER_SYNC_ENDPOINT = import.meta.env.VITE_USER_SYNC_ENDPOINT || "api/user/sync";
 const USER_USAGE_ENDPOINT = import.meta.env.VITE_USER_USAGE_ENDPOINT || "api/user/usage";
 
+const readCachedConversation = (storageKey, maxHistoryChats) => {
+  const emptyConversation = { messages: [], historyItems: [], isReload: false };
+  if (typeof window === "undefined") return emptyConversation;
+
+  try {
+    const savedMessages = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+    if (!Array.isArray(savedMessages)) return emptyConversation;
+
+    const savedHistory = [];
+    for (let index = 0; index < savedMessages.length - 1; index += 1) {
+      if (savedMessages[index].role === "user" && savedMessages[index + 1].role === "assistant") {
+        savedHistory.push({
+          id: `local-${index}`,
+          question: savedMessages[index].content,
+          solution: savedMessages[index + 1].content,
+        });
+      }
+    }
+
+    const navigationEntry = window.performance.getEntriesByType("navigation")[0];
+    const isReload = navigationEntry?.type === "reload"
+      || window.performance.navigation?.type === 1;
+
+    return {
+      messages: isReload ? savedMessages.slice(-(maxHistoryChats * 2)) : [],
+      historyItems: savedHistory.slice(-maxHistoryChats).reverse(),
+      isReload,
+    };
+  } catch {
+    window.localStorage.removeItem(storageKey);
+    return emptyConversation;
+  }
+};
+
 const normalizeMathDelimiters = (content) => content
   .replace(/(?<!\\)\\\[([\s\S]*?)(?<!\\)\\\]/g, (_, expression) => `$$${expression}$$`)
   .replace(/(?<!\\)\\\(([\s\S]*?)(?<!\\)\\\)/g, (_, expression) => `$${expression}$`);
 
 const RevealingAssistantContent = ({ content }) => {
-  const [visibleContent, setVisibleContent] = useState("");
   const safeContent = normalizeMathDelimiters(
     typeof content === "string" ? content : String(content ?? ""),
   );
+  const [revealedContent, setRevealedContent] = useState({ content: "", length: 0 });
 
   useEffect(() => {
-    setVisibleContent("");
     let position = 0;
     const revealTimer = window.setInterval(() => {
       position = Math.min(position + 4, safeContent.length);
-      setVisibleContent(safeContent.slice(0, position));
+      setRevealedContent({ content: safeContent, length: position });
 
       if (position >= safeContent.length) {
         window.clearInterval(revealTimer);
@@ -83,6 +116,10 @@ const RevealingAssistantContent = ({ content }) => {
 
     return () => window.clearInterval(revealTimer);
   }, [safeContent]);
+
+  const visibleContent = revealedContent.content === safeContent
+    ? safeContent.slice(0, revealedContent.length)
+    : "";
 
   return (
     <div className="assistant-reveal">
@@ -193,14 +230,22 @@ const LetsStartpage = () => {
   const sessionUserIdRef = useRef(null);
   const attemptedSyncSessionIdsRef = useRef(new Set());
   const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState([]);
-  const [historyItems, setHistoryItems] = useState([]);
+  const [cachedConversation] = useState(() => readCachedConversation(historyStorageKey, maxHistoryChats));
+  const [messages, setMessagesState] = useState(cachedConversation.messages);
+  const setMessages = useCallback((update) => {
+    setMessagesState((current) => {
+      const nextMessages = typeof update === "function" ? update(current) : update;
+      return nextMessages.slice(-(maxHistoryChats * 2));
+    });
+  }, [maxHistoryChats]);
+  const [historyItems, setHistoryItems] = useState(cachedConversation.historyItems);
   const [usage, setUsage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [isListening, setIsListening] = useState(false);
   const [solutionMode, setSolutionMode] = useState("single");
   const [examinerMode, setExaminerMode] = useState(false);
+  const isReload = cachedConversation.isReload;
 
   const getAuthConfig = useCallback(async () => {
     const token = await getToken();
@@ -253,33 +298,6 @@ const LetsStartpage = () => {
     }
 
     let active = true;
-    const navigationEntry = window.performance.getEntriesByType("navigation")[0];
-    const isReload = navigationEntry?.type === "reload"
-      || window.performance.navigation?.type === 1;
-
-    try {
-      const savedMessages = JSON.parse(localStorage.getItem(historyStorageKey) || "[]");
-      if (Array.isArray(savedMessages)) {
-        const savedHistory = [];
-        for (let index = 0; index < savedMessages.length - 1; index += 1) {
-          if (savedMessages[index].role === "user" && savedMessages[index + 1].role === "assistant") {
-            savedHistory.push({
-              id: `local-${index}`,
-              question: savedMessages[index].content,
-              solution: savedMessages[index + 1].content,
-            });
-          }
-        }
-        setHistoryItems(savedHistory.slice(-maxHistoryChats).reverse());
-
-        if (isReload) {
-          setMessages(savedMessages);
-        }
-      }
-    } catch {
-      localStorage.removeItem(historyStorageKey);
-    }
-
     const loadAccountData = async () => {
       await accountSyncRef.current;
       if (!active) return;
@@ -312,16 +330,11 @@ const LetsStartpage = () => {
 
     void loadAccountData();
     return () => { active = false; };
-  }, [getAuthConfig, historyStorageKey, isLoaded, isSignedIn, sessionId, userId]);
+  }, [getAuthConfig, historyStorageKey, isLoaded, isReload, isSignedIn, sessionId, setMessages, userId]);
 
   useEffect(() => {
     if (messages.length > 0) {
-      const limitedMessages = messages.slice(-(maxHistoryChats * 2));
-      localStorage.setItem(historyStorageKey, JSON.stringify(limitedMessages));
-
-      if (limitedMessages.length !== messages.length) {
-        setMessages(limitedMessages);
-      }
+      localStorage.setItem(historyStorageKey, JSON.stringify(messages));
     }
   }, [historyStorageKey, messages]);
 
