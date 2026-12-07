@@ -1,4 +1,3 @@
-import React from 'react'
 import './About.style.css'
 import OwnerLogo from '../../assets/images/github_profile_anime.jpg'
 import bg from '../../assets/images/1845799-1920x1080-desktop-full-hd-mass-effect-3-citadel-wallpaper-photo.jpg'
