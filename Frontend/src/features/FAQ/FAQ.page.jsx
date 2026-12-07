@@ -1,5 +1,5 @@
 import './FAQ.style.css'
-import {useState, useRef} from 'react';
+import { useState, useRef } from 'react';
 
 const faqCategories = [
     {
@@ -77,12 +77,20 @@ const faqCategories = [
 const
     FAQpage = () => {
         const [openItems, setOpenItems] = useState(new Set());
+        const [contentHeights, setContentHeights] = useState({});
         const contentRefs = useRef({});
 
         const toggleItem = (categoryId, itemIndex) => {
             const key = `${categoryId}-${itemIndex}`;
+            const isOpen = openItems.has(key);
+            if (!isOpen) {
+                setContentHeights((heights) => ({
+                    ...heights,
+                    [key]: contentRefs.current[key]?.scrollHeight ?? 0,
+                }));
+            }
             const newOpenItems = new Set(openItems);
-            if (newOpenItems.has(key)) {
+            if (isOpen) {
                 newOpenItems.delete(key);
             } else {
                 newOpenItems.add(key);
@@ -130,10 +138,10 @@ const
                                                     aria-hidden="true"
                                                 >
                                                     <path
-                                                        d="M40.421 215.579H471.579C493.868 215.579 512 233.711 512 256s-18.132 40.421-40.421 40.421H40.421C18.132 296.421 0 278.289 0 256s18.132-40.421 40.421-40.421z"/>
+                                                        d="M40.421 215.579H471.579C493.868 215.579 512 233.711 512 256s-18.132 40.421-40.421 40.421H40.421C18.132 296.421 0 278.289 0 256s18.132-40.421 40.421-40.421z" />
                                                     <path
                                                         className={`transition-all duration-300 transform origin-center ${isOpen ? "scale-y-0 opacity-0" : "scale-y-100 opacity-100"
-                                                        }`}
+                                                            }`}
                                                         d="M215.579 40.421C215.579 18.132 233.711 0 256 0s40.421 18.132 40.421 40.421v431.158C296.421 493.868 278.289 512 256 512s-40.421-18.132-40.421-40.421V40.421z"
                                                     />
                                                 </svg>
@@ -145,7 +153,7 @@ const
                                                 aria-labelledby={`faq-button-${itemKey}`}
                                                 aria-hidden={!isOpen}
                                                 style={{
-                                                    maxHeight: isOpen ? `${contentRefs.current[itemKey]?.scrollHeight}px` : "0px",
+                                                    maxHeight: isOpen ? `${contentHeights[itemKey] ?? 0}px` : "0px",
                                                 }}
                                                 className="overflow-hidden transition-all duration-300 ease-in-out"
                                             >
