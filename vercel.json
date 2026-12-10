@@ -17,6 +17,10 @@
       "destination": { "service": "backend" }
     },
     {
+      "source": "/chat",
+      "destination": { "service": "frontend", "path": "/" }
+    },
+    {
       "source": "/(.*)",
       "destination": { "service": "frontend" }
     }
