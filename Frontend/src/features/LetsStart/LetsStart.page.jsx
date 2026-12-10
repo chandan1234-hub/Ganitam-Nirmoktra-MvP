@@ -14,7 +14,6 @@ import { Logo } from "@/components/ui/Logo";
 import {
   ChevronRight,
   SquareTerminal,
-  Settings2,
   ImageIcon,
   LoaderCircle,
   Send,
@@ -57,8 +56,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const USER_SYNC_ENDPOINT = import.meta.env.VITE_USER_SYNC_ENDPOINT || "api/user/sync";
-const USER_USAGE_ENDPOINT = import.meta.env.VITE_USER_USAGE_ENDPOINT || "api/user/usage";
-
 const readCachedConversation = (storageKey, maxHistoryChats) => {
   const emptyConversation = { messages: [], historyItems: [], isReload: false };
   if (typeof window === "undefined") return emptyConversation;
@@ -168,16 +165,6 @@ const data = {
         // },
       ],
     },
-    {
-      title: "Settings",
-      icon: Settings2,
-      items: [
-        {
-          title: "Subscription Plans",
-          to: "/SubscriptionPlans",
-        },
-      ],
-    },
   ],
 };
 
@@ -239,7 +226,6 @@ const LetsStartpage = () => {
     });
   }, [maxHistoryChats]);
   const [historyItems, setHistoryItems] = useState(cachedConversation.historyItems);
-  const [usage, setUsage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [isListening, setIsListening] = useState(false);
@@ -253,15 +239,6 @@ const LetsStartpage = () => {
     return { headers: { Authorization: `Bearer ${token}` } };
   }, [getToken]);
 
-  const refreshUsage = async () => {
-    try {
-      const authConfig = await getAuthConfig();
-      const response = await ApiClient.get(USER_USAGE_ENDPOINT, authConfig);
-      setUsage(response.data?.data ?? null);
-    } catch (usageError) {
-      console.warn("Could not refresh solution usage:", usageError);
-    }
-  };
 
   useEffect(() => {
     if (!isLoaded || !isSignedIn || !sessionId || !userId) return undefined;
@@ -319,13 +296,6 @@ const LetsStartpage = () => {
         console.warn("Could not load chat history; keeping the local copy:", historyError);
       }
 
-      try {
-        const authConfig = await getAuthConfig();
-        const response = await ApiClient.get(USER_USAGE_ENDPOINT, authConfig);
-        if (active) setUsage(response.data?.data ?? null);
-      } catch (usageError) {
-        console.warn("Could not load solution usage:", usageError);
-      }
     };
 
     void loadAccountData();
@@ -364,7 +334,6 @@ const LetsStartpage = () => {
 
       if (!solution) throw new Error("The assistant returned an empty response.");
       setMessages((current) => [...current, { role: "assistant", content: solution }]);
-      void refreshUsage();
       setHistoryItems((current) => [
         { id: `local-${Date.now()}`, question: trimmedQuestion, solution },
         ...current,
@@ -456,7 +425,6 @@ const LetsStartpage = () => {
     localStorage.removeItem(historyStorageKey);
     setQuestion("");
     setError("");
-    void refreshUsage();
   };
 
   const welcomeTitle = user?.firstName
@@ -522,9 +490,6 @@ const LetsStartpage = () => {
                       <div className="grid flex-1 text-left leading-tight">
                         <span className="truncate font-semibold text-lg">
                           {activeTeam.name}
-                        </span>
-                        <span className="truncate text-sm">
-                          {activeTeam.plan}
                         </span>
                       </div>
                     </SidebarMenuButton>
@@ -654,11 +619,6 @@ const LetsStartpage = () => {
                   className="assistant-welcome-copy justify-center text-lg mt-4 text-gray-300"
                   wordClass="hero-sub-word"
                 />
-                {usage?.plan === "free" && Number.isFinite(usage.used) && Number.isFinite(usage.limit) && (
-                  <p className="assistant-usage">
-                    {usage.used} of {usage.limit} solutions used this month
-                  </p>
-                )}
                 <div className="suggestion-row" aria-label="Example questions">
                   {[
                     "Solve x² + 5x + 6 = 0",
