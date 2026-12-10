@@ -12,7 +12,7 @@ const faqCategories = [
             },
             {
                 q: "Can I use the platform without a credit card?",
-                a: "Yes! You can start with our free tier that doesn't require a credit card. The free plan includes basic features and limited storage. You'll only need to add payment information when upgrading to a paid plan."
+                a: "Yes. Ganitam Nirmoktra does not require a credit card to use the platform."
             },
             {
                 q: "Is onboarding available for teams?",
@@ -25,28 +25,6 @@ const faqCategories = [
             {
                 q: "Can I invite collaborators to my project?",
                 a: "Yes, you can invite collaborators to your project. Simply go to your project settings and select the \"Invite Collaborators\" option. You can then add team members by their email addresses and assign them specific roles and permissions."
-            }
-        ]
-    },
-    {
-        title: "Billing & Subscriptions",
-        id: "cat-billing-subscriptions",
-        items: [
-            {
-                q: "How does the free trial work?",
-                a: "Our free trial allows you to explore all premium features for a limited time without requiring a credit card. You can sign up for the trial directly from our website, and you'll receive a notification before the trial ends."
-            },
-            {
-                q: "Where can I update my payment method?",
-                a: "Yes! You can update your payment method at any time by going to your account settings and navigating to the \"Billing\" section."
-            },
-            {
-                q: "Do you offer refunds?",
-                a: "We offer refunds on a case-by-case basis. If you are unsatisfied with our service, please contact our support team within 30 days of your purchase."
-            },
-            {
-                q: "What happens if I cancel my subscription?",
-                a: "If you cancel your subscription, you will still have access to the platform until the end of your current billing period."
             }
         ]
     },
@@ -98,7 +76,7 @@ const
             setOpenItems(newOpenItems);
         };
         return (
-            <div className="faq-page max-w-4xl mx-auto p-4 mt-10">
+            <div className="faq-page">
                 <div className="max-w-3xl mb-12 md:mb-16  ">
                     <h2 className="text-slate-900 text-3xl font-bold md:text-4xl dark:text-slate-50 ">
                         Frequently Asked Questions

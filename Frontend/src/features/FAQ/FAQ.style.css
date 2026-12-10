@@ -1,6 +1,53 @@
 .faq-page {
-	width: min(100%, 56rem);
+	--faq-blue: #77adea;
+	--faq-ink: #102d63;
+	--faq-white: #f8fbff;
+	--faq-yellow: #f4c95d;
+	position: relative;
+	width: 100%;
+	min-height: 100vh;
+	box-sizing: border-box;
+	margin: 0;
+	padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 6rem) 6rem;
 	overflow-wrap: anywhere;
+	color: var(--faq-white);
+	background-color: var(--faq-blue);
+	background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px);
+	background-size: 24px 24px;
+	font-family: 'AbhayaLibre-ExtraBold', serif;
+}
+
+.faq-page > div {
+	width: min(100%, 56rem);
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.faq-page > div:first-child {
+	margin-bottom: 4rem;
+}
+
+.faq-page h2,
+.faq-page h3,
+.faq-page .toggle-button {
+	color: var(--faq-white);
+}
+
+.faq-page > div:first-child p {
+	color: rgba(248, 251, 255, 0.82);
+}
+
+.faq-page .divide-y {
+	border-color: rgba(248, 251, 255, 0.42);
+}
+
+.faq-page .toggle-button {
+	font-family: 'AbhayaLibre-ExtraBold', serif;
+}
+
+.faq-page [aria-labelledby] > p {
+	color: rgba(248, 251, 255, 0.88);
+	font-family: 'ABeeZee-Regular', sans-serif;
 }
 
 .faq-page .toggle-button {
