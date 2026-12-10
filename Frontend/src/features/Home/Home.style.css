@@ -132,7 +132,6 @@
 .equation-mark { margin: 0.25rem 0; color: var(--home-pink); font-size: 1.5rem; }
 .equation-answer { font-size: 1rem; }
 
-.subscription-section-wrapper { position: relative; width: 100%; max-width: 1440px; margin: 2rem auto 0; }
 
 .feature-section,
 .practice-section,
@@ -228,7 +227,6 @@
 @media (max-width: 800px) {
     .hero-section { grid-template-columns: 1fr; min-height: auto; padding-top: 4rem; }
     .geometry-field { width: min(100%, 470px); justify-self: center; margin-top: 1rem; }
-    .subscription-section-wrapper { margin-top: 1rem; }
     .feature-grid, .practice-section, .process-section, .reassurance-section { grid-template-columns: 1fr; }
     .feature-grid { gap: 1rem; }
     .feature-item { min-height: auto; }
@@ -247,7 +245,8 @@
     .feature-section, .practice-section, .topic-section, .process-section, .reassurance-section { margin-top: 6rem; }
     .feature-item { padding: 1.25rem; }
     .feature-item h3 { margin-top: 2.2rem; }
-    .outline-button, .hero-primary-button { width: 100%; box-sizing: border-box; justify-content: space-between; }
+    .outline-button, .hero-primary-button { width: fit-content; max-width: 100%; box-sizing: border-box; justify-content: center; }
+    .final-cta .hero-primary-button { align-self: flex-start; }
     .practice-visual { margin-right: 0.35rem; }
     .practice-visual figcaption { right: 0.5rem; font-size: 0.78rem; }
     .process-step { padding-right: 0; padding-left: 0; }

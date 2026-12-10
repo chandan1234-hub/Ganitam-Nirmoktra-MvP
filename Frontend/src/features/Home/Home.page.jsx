@@ -5,8 +5,7 @@ import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-// import Subscription from '../../components/Uicomponents/SubscriptionPlans/Subscription.jsx'
-import questionOverview from '../../assets/images/questions overview bar.svg'
+import letsStartPreview from '../../assets/images/Screenshot 2026-12-10 232330.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -65,6 +64,19 @@ const GeometryField = () => (
 
 const Homepage = () => {
     const mainRef = useRef(null)
+    const scrollToJourney = (event) => {
+        event.preventDefault()
+        const journeySection = document.getElementById('journey')
+        if (!journeySection) return
+
+        if (window.location.hash !== '#journey') {
+            window.history.pushState(null, '', '#journey')
+        }
+
+        journeySection.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        })
+    }
 
     useGSAP(() => {
         const entrance = gsap.timeline({ delay: 0.15 })
@@ -121,7 +133,7 @@ const Homepage = () => {
                             start your journey
                             <span className="button-icon"><HiArrowLongRight /></span>
                         </NavLink>
-                        <a className="hero-scroll-link" href="#journey">
+                        <a className="hero-scroll-link" href="#journey" onClick={scrollToJourney}>
                             <span>scroll to explore</span>
                             <HiArrowLongDown />
                         </a>
@@ -129,10 +141,6 @@ const Homepage = () => {
                 </div>
                 <GeometryField />
             </section>
-
-            {/* <div className="subscription-section-wrapper">
-                <Subscription />
-            </div>*/}
 
             <section className="feature-section" aria-labelledby="feature-title">
                 <div className="section-intro">
@@ -162,8 +170,8 @@ const Homepage = () => {
                     </NavLink>
                 </div>
                 <figure className="practice-visual">
-                    <img src={questionOverview} alt="A visual overview of mathematics questions and learning paths" />
-                    <figcaption>Every question is a small map.</figcaption>
+                    <img src={letsStartPreview} alt="Screenshot of the Ganitam Nirmoktra Let's Start workspace" />
+                    <figcaption>A closer look at the problem-solving workspace.</figcaption>
                 </figure>
             </section>
 
