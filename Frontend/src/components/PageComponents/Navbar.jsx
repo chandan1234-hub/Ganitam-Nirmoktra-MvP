@@ -26,11 +26,17 @@ const Navbar = ({ mobileActions }) => {
                     <li>
                         <NavLink to="/chat" onClick={() => setIsMenuOpen(false)}>Let's Start</NavLink>
                     </li>
-                    <li>
-                        <NavLink to="/SubscriptionPlans" onClick={() => setIsMenuOpen(false)}>Plans</NavLink>
+                    <li className="mobile-only-nav-link">
+                        <NavLink to="/about" onClick={() => setIsMenuOpen(false)}>About Us</NavLink>
+                    </li>
+                    <li className="mobile-only-nav-link">
+                        <NavLink to="/faq" onClick={() => setIsMenuOpen(false)}>FAQs</NavLink>
                     </li>
                     <li>
                         <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>Contact Us</NavLink>
+                    </li>
+                    <li className="mobile-only-nav-link">
+                        <NavLink to="/privacy-policy" onClick={() => setIsMenuOpen(false)}>Privacy Policy</NavLink>
                     </li>
                     {mobileActions && (
                         <li className="mobile-auth-actions" onClick={() => setIsMenuOpen(false)}>
