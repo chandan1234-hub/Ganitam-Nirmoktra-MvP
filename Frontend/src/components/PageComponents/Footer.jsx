@@ -90,7 +90,6 @@ const Footer = () => {
                         <h3>Explore</h3>
                         <Link to="/about">About us</Link>
                         <Link to="/chat">Let&apos;s start</Link>
-                        <Link to="/pricing">Plans</Link>
                     </div>
                     <div>
                         <h3>Support</h3>

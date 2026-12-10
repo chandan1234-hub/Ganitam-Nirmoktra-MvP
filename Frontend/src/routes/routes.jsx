@@ -9,7 +9,6 @@ const Contactpage = lazy(() => import('../features/Contact/Contact.page.jsx'))
 const FAQpage = lazy(() => import('../features/FAQ/FAQ.page.jsx'))
 const ChatPage = lazy(() => import('../features/LetsStart/LetsStart.page.jsx'))
 const PrivacyPolicypage = lazy(() => import('../features/PrivacyPolicy/PrivacyPolicy.page.jsx'))
-const SubscriptionPage = lazy(() => import("../features/Subscription/Subscription.page.jsx"))
 const ThankyouPage = lazy(() => import("../features/ThankyouPage/ThankyouPage.jsx"))
 const PageNotFound = lazy(() => import('../features/ErrorPage/PageNotFound.jsx'))
 
@@ -36,14 +35,6 @@ const router = createBrowserRouter([
             {
                 path: '/privacy-policy',
                 element: <PrivacyPolicypage />,
-            },
-            {
-                path: '/SubscriptionPlans',
-                element: <SubscriptionPage />,
-            },
-            {
-                path: '/pricing',
-                element: <SubscriptionPage />,
             },
         ],
     },
