@@ -1,7 +1,8 @@
+"use client";
 import Navbar from './Navbar'
 import './Header.css'
-import { SignInButton, SignUpButton, UserButton, Show } from '@clerk/react'
-import { Link } from 'react-router'
+import { SignInButton, SignUpButton, UserButton, useAuth } from '@clerk/nextjs'
+import { Link } from '@/components/ui/NavLink'
 const BrandLogo = () => {
     return (
         <svg width="200" height="52" viewBox="0 0 122 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -14,6 +15,22 @@ const BrandLogo = () => {
     )
 }
 const Header = () => {
+    const { isLoaded, isSignedIn } = useAuth()
+
+    const signedInActions = (
+        <div className="mobile-auth-buttons">
+            <Link className="mobile-auth-button mobile-auth-button-primary" href="/chat">Open chat</Link>
+            <UserButton />
+        </div>
+    )
+
+    const signedOutActions = (
+        <div className="mobile-auth-buttons">
+            <SignInButton forceRedirectUrl="/chat" className="mobile-auth-button mobile-auth-button-primary" />
+            <SignUpButton forceRedirectUrl="/chat" className="mobile-auth-button mobile-auth-button-secondary" />
+        </div>
+    )
+
     return (
         <header className="site-header">
             <div className="site-header-inner">
@@ -22,31 +39,23 @@ const Header = () => {
                 </div>
                 <Navbar
                     mobileActions={
-                        <>
-                            <Show when="signed-out">
-                                <div className="mobile-auth-buttons">
-                                    <SignInButton forceRedirectUrl="/chat" className="mobile-auth-button mobile-auth-button-primary" />
-                                    <SignUpButton forceRedirectUrl="/chat" className="mobile-auth-button mobile-auth-button-secondary" />
-                                </div>
-                            </Show>
-                            <Show when="signed-in">
-                                <div className="mobile-auth-buttons">
-                                    <Link className="mobile-auth-button mobile-auth-button-primary" to="/chat">Open chat</Link>
-                                    <UserButton />
-                                </div>
-                            </Show>
-                        </>
+                        isLoaded
+                            ? (isSignedIn ? signedInActions : signedOutActions)
+                            : null
                     }
                 />
                 <div className="header-actions">
-                    <Show when="signed-out">
-                        <SignInButton forceRedirectUrl="/chat" className="header-auth-button header-auth-button-light" />
-                        <SignUpButton forceRedirectUrl="/chat" className="header-auth-button header-auth-button-outline" />
-                    </Show>
-                    <Show when="signed-in">
-                        <Link className="header-chat-link" to="/chat">Open chat</Link>
-                        <UserButton />
-                    </Show>
+                    {isLoaded && (isSignedIn ? (
+                        <>
+                            <Link className="header-chat-link" href="/chat">Open chat</Link>
+                            <UserButton />
+                        </>
+                    ) : (
+                        <>
+                            <SignInButton forceRedirectUrl="/chat" className="header-auth-button header-auth-button-light" />
+                            <SignUpButton forceRedirectUrl="/chat" className="header-auth-button header-auth-button-outline" />
+                        </>
+                    ))}
                 </div>
             </div>
         </header>
