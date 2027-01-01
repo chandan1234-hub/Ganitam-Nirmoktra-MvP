@@ -1,4 +1,4 @@
-import {Link} from 'react-router'
+import {Link} from '@/components/ui/NavLink'
 import './Footer.css'
 
 const socialLinks = [
@@ -88,14 +88,14 @@ const Footer = () => {
                 <nav className="footer-links" aria-label="Footer navigation">
                     <div>
                         <h3>Explore</h3>
-                        <Link to="/about">About us</Link>
-                        <Link to="/chat">Let&apos;s start</Link>
+                        <Link href="/about">About us</Link>
+                        <Link href="/chat">Let&apos;s start</Link>
                     </div>
                     <div>
                         <h3>Support</h3>
-                        <Link to="/faq">FAQs</Link>
-                        <Link to="/contact">Contact us</Link>
-                        <Link to="/privacy-policy">Privacy policy</Link>
+                        <Link href="/faq">FAQs</Link>
+                        <Link href="/contact">Contact us</Link>
+                        <Link href="/privacy-policy">Privacy policy</Link>
                     </div>
                 </nav>
                 <div className="footer-social">
