@@ -1,6 +1,7 @@
+"use client";
 import './Home.style.css'
 import { HiArrowLongDown, HiArrowLongRight } from 'react-icons/hi2'
-import { NavLink } from 'react-router'
+import { NavLink } from '@/components/ui/NavLink'
 import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -129,7 +130,7 @@ const Homepage = () => {
                         solve with confidence, and let each answer open a better question.
                     </p>
                     <div className="hero-actions">
-                        <NavLink className="hero-primary-button" to="/chat">
+                        <NavLink className="hero-primary-button" href="/chat">
                             start your journey
                             <span className="button-icon"><HiArrowLongRight /></span>
                         </NavLink>
@@ -164,7 +165,7 @@ const Homepage = () => {
                     <span className="section-kicker">your practice room</span>
                     <h2 id="practice-title">Questions are better when they lead somewhere.</h2>
                     <p>Collect the problems that catch your attention, then return to them when you are ready to see a new angle.</p>
-                    <NavLink className="outline-button" to="/chat">
+                    <NavLink className="outline-button" href="/chat">
                         explore the practice room
                         <HiArrowLongRight />
                     </NavLink>
@@ -182,7 +183,7 @@ const Homepage = () => {
                 </div>
                 <div className="topic-grid">
                     {topicItems.map((topic) => (
-                        <NavLink className="topic-item" to="/chat" key={topic.title}>
+                        <NavLink className="topic-item" href="/chat" key={topic.title}>
                             <span className="topic-mark">{topic.mark}</span>
                             <span className="topic-title">{topic.title}</span>
                             <HiArrowLongRight />
@@ -236,7 +237,7 @@ const Homepage = () => {
                 </h2>
                 <div className="final-cta">
                     <p>Bring one question. We will take it from there.</p>
-                    <NavLink className="hero-primary-button" to="/chat">
+                    <NavLink className="hero-primary-button" href="/chat">
                         let&apos;s start
                         <span className="button-icon"><HiArrowLongRight /></span>
                     </NavLink>
