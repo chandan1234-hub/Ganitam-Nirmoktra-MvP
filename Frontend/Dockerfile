@@ -2,12 +2,20 @@ FROM node:24.22.1-slim AS build
 
 WORKDIR /app
 
-ARG VITE_API_URL=http://localhost:8000/
-ARG VITE_AI_ENDPOINT=api/solver/solve
-ARG VITE_CLERK_PUBLISHABLE_KEY
-ARG VITE_EMAILJS_PUBLIC_KEY
-ARG VITE_EMAILJS_SERVICE_KEY
-ARG VITE_EMAILJS_TEMPLATE_KEY
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000/
+ARG NEXT_PUBLIC_AI_ENDPOINT=api/solver/solve
+ARG NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+ARG NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+ARG NEXT_PUBLIC_EMAILJS_SERVICE_KEY
+ARG NEXT_PUBLIC_EMAILJS_TEMPLATE_KEY
+
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_PUBLIC_AI_ENDPOINT=$NEXT_PUBLIC_AI_ENDPOINT \
+    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY \
+    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=$NEXT_PUBLIC_EMAILJS_PUBLIC_KEY \
+    NEXT_PUBLIC_EMAILJS_SERVICE_KEY=$NEXT_PUBLIC_EMAILJS_SERVICE_KEY \
+    NEXT_PUBLIC_EMAILJS_TEMPLATE_KEY=$NEXT_PUBLIC_EMAILJS_TEMPLATE_KEY \
+    NEXT_TELEMETRY_DISABLED=1
 
 COPY package*.json ./
 RUN npm ci
@@ -16,14 +24,19 @@ RUN npm run build
 
 FROM node:24.22.1-slim
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    PORT=5173 \
+    HOSTNAME=0.0.0.0 \
+    NEXT_TELEMETRY_DISABLED=1
+
 WORKDIR /app
 
 COPY --from=build --chown=node:node /app/package*.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
-COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/.next ./.next
+COPY --from=build --chown=node:node /app/public ./public
 
 USER node
 EXPOSE 5173
 
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "5173"]
+CMD ["npm", "run", "start"]
