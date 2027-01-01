@@ -1,13 +1,13 @@
-import { Outlet, useLocation, useNavigation } from 'react-router'
-import { useEffect, useState } from 'react'
-import Header from '../PageComponents/Header.jsx'
+"use client";
 
-import Footer from '../PageComponents/Footer.jsx'
-import Loader from '../../components/loader.jsx'
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import Header from '../PageComponents/Header.jsx';
+import Footer from '../PageComponents/Footer.jsx';
+import Loader from '../../components/loader.jsx';
 
-const AppLayout = () => {
-    const location = useLocation();
-    const navigation = useNavigation();
+const AppLayout = ({ children }) => {
+    const pathname = usePathname();
     const [isRouteLoading, setIsRouteLoading] = useState(true);
 
     useEffect(() => {
@@ -17,19 +17,17 @@ const AppLayout = () => {
             window.cancelAnimationFrame(frame);
             window.clearTimeout(timer);
         };
-    }, [location.pathname]);
+    }, [pathname]);
 
-    if (isRouteLoading || navigation.state === 'loading') return <Loader />;
+    if (isRouteLoading) return <Loader />;
 
     return (
         <div>
             <Header />
-            <main>
-                <Outlet />
-            </main>
+            <main>{children}</main>
             <Footer />
         </div>
-    )
-}
+    );
+};
 
-export default AppLayout
+export default AppLayout;
