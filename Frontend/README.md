@@ -1,22 +1,40 @@
-# React + Vite
+# Frontend (Next.js App Router)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the Next.js frontend for Ganitam Nirmoktra. The Express backend in `../Backend` remains unchanged; `/api/*` is proxied to it.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+cp .env.example .env.local
+# fill in NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY (and CLERK_SECRET_KEY for server-side route protection)
+npm run dev
+```
 
-## React Compiler
+The dev server runs on `http://localhost:5173` and proxies `/api/*` to `http://localhost:8000` (override with `API_PROXY_URL` or `NEXT_PUBLIC_API_URL`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
+- `npm run dev` — start Next.js in development mode
+- `npm run build` — production build
+- `npm run start` — run the production build on port 5173
+- `npm run lint` — ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment variables
 
-## Authenticated chat setup
+All variables previously prefixed with `VITE_` are now prefixed with `NEXT_PUBLIC_`:
 
-Set `VITE_CLERK_PUBLISHABLE_KEY` for the frontend and `CLERK_SECRET_KEY` for the backend. The backend also needs its existing `MONGODB_URI`. The chat uses `/api/user/sync` and `/api/user/usage` by default; override them with `VITE_USER_SYNC_ENDPOINT` and `VITE_USER_USAGE_ENDPOINT` when deploying to a different API layout. Configure `VITE_API_URL` when the API is hosted on another origin.
+| Old | New |
+|---|---|
+| `VITE_CLERK_PUBLISHABLE_KEY` | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` |
+| `VITE_API_URL` | `NEXT_PUBLIC_API_URL` |
+| `VITE_AI_ENDPOINT` | `NEXT_PUBLIC_AI_ENDPOINT` |
+| `VITE_USER_SYNC_ENDPOINT` | `NEXT_PUBLIC_USER_SYNC_ENDPOINT` |
+| `VITE_USER_USAGE_ENDPOINT` | `NEXT_PUBLIC_USER_USAGE_ENDPOINT` |
+| `VITE_EMAILJS_SERVICE_KEY` | `NEXT_PUBLIC_EMAILJS_SERVICE_KEY` |
+| `VITE_EMAILJS_TEMPLATE_KEY` | `NEXT_PUBLIC_EMAILJS_TEMPLATE_KEY` |
+| `VITE_EMAILJS_PUBLIC_KEY` | `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` |
+
+`CLERK_SECRET_KEY` is used by `middleware.js` to protect `/chat` and `/dashboard` on the server. When it is absent, client-side protection via `ProtectedRoute` still applies.
 
 Solver, chat-history, OCR, and user routes require a Clerk bearer token. The usage display uses the Free plan's five-chat count shown on the plans page.
