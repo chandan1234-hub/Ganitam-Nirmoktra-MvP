@@ -1,3 +1,4 @@
+"use client";
 import './PageNotFound.css'
 const PageNotFound = () => {
   return (
