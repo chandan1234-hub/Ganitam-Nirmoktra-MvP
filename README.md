@@ -42,9 +42,9 @@ Instead of giving students just one solution, our AI mentor explains every probl
 ### Frontend
 | Technology | Purpose |
 |---|---|
-| React.js + Vite | UI Framework |
+| Next.js (App Router) + React | UI Framework |
 | Tailwind CSS | Styling |
-| React Router DOM | Page Navigation |
+| Next.js Routing | Page Navigation |
 | MathQuill | Math Input Editor |
 | KaTeX | Math Expression Rendering |
 | Axios | API Calls |
