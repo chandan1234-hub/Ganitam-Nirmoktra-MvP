@@ -1,7 +1,7 @@
+"use client";
 import { useState } from 'react'
-import {NavLink} from 'react-router'
+import {NavLink} from '@/components/ui/NavLink'
 import './Navbar.css'
-import '../../Globalcss/global.css'
 const Navbar = ({ mobileActions }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -21,22 +21,22 @@ const Navbar = ({ mobileActions }) => {
                 </button>
                 <ul id="primary-navigation" className={`nav-links${isMenuOpen ? ' is-open' : ''}`}>
                     <li>
-                        <NavLink to="/" onClick={() => setIsMenuOpen(false)}>Home</NavLink>
+                        <NavLink href="/" onClick={() => setIsMenuOpen(false)}>Home</NavLink>
                     </li>
                     <li>
-                        <NavLink to="/chat" onClick={() => setIsMenuOpen(false)}>Let's Start</NavLink>
+                        <NavLink href="/chat" onClick={() => setIsMenuOpen(false)}>Let's Start</NavLink>
                     </li>
                     <li className="mobile-only-nav-link">
-                        <NavLink to="/about" onClick={() => setIsMenuOpen(false)}>About Us</NavLink>
+                        <NavLink href="/about" onClick={() => setIsMenuOpen(false)}>About Us</NavLink>
                     </li>
                     <li className="mobile-only-nav-link">
-                        <NavLink to="/faq" onClick={() => setIsMenuOpen(false)}>FAQs</NavLink>
+                        <NavLink href="/faq" onClick={() => setIsMenuOpen(false)}>FAQs</NavLink>
                     </li>
                     <li>
-                        <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>Contact Us</NavLink>
+                        <NavLink href="/contact" onClick={() => setIsMenuOpen(false)}>Contact Us</NavLink>
                     </li>
                     <li className="mobile-only-nav-link">
-                        <NavLink to="/privacy-policy" onClick={() => setIsMenuOpen(false)}>Privacy Policy</NavLink>
+                        <NavLink href="/privacy-policy" onClick={() => setIsMenuOpen(false)}>Privacy Policy</NavLink>
                     </li>
                     {mobileActions && (
                         <li className="mobile-auth-actions" onClick={() => setIsMenuOpen(false)}>
