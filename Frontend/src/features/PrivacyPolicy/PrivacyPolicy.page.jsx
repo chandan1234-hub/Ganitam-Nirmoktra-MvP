@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '@/components/ui/NavLink'
 import { ArrowRight, Database, LockKeyhole, ShieldCheck, EyeOff, Mail } from 'lucide-react'
 import './PrivacyPolicy.style.css'
 
@@ -121,7 +121,7 @@ const PrivacyPolicypage = () => {
           <section className="privacy-section" id="contact-us">
             <h2>Contact us</h2>
             <p>If you have a privacy question or want to make a request about your data, contact us through the page below.</p>
-            <Link className="privacy-contact-link" to="/contact">
+            <Link className="privacy-contact-link" href="/contact">
               <Mail />
               <span>Send a privacy enquiry</span>
               <ArrowRight />
