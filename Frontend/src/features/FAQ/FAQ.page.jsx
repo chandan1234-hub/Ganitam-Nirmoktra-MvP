@@ -1,3 +1,4 @@
+"use client";
 import './FAQ.style.css'
 import { useState, useRef } from 'react';
 
