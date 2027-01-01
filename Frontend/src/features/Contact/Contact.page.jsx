@@ -1,7 +1,9 @@
+"use client";
 import { useRef, useState } from 'react'
 import { Mail, MapPin, Phone, ArrowRight, CheckCircle2 } from 'lucide-react'
 import emailjs from '@emailjs/browser'
-import { NavLink, useNavigate } from 'react-router'
+import { NavLink } from '@/components/ui/NavLink'
+import { useRouter } from 'next/navigation'
 import './Contact.style.css'
 
 const contactDetails = [
@@ -12,7 +14,7 @@ const contactDetails = [
 
 const Contactpage = () => {
     const form = useRef(null)
-    const navigate = useNavigate()
+    const router = useRouter()
     const [isSending, setIsSending] = useState(false)
     const [errorMessage, setErrorMessage] = useState('')
 
@@ -23,12 +25,12 @@ const Contactpage = () => {
 
         try {
             await emailjs.sendForm(
-                import.meta.env.VITE_EMAILJS_SERVICE_KEY,
-                import.meta.env.VITE_EMAILJS_TEMPLATE_KEY,
+                process.env.NEXT_PUBLIC_EMAILJS_SERVICE_KEY,
+                process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_KEY,
                 form.current,
-                import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+                process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
             )
-            navigate('/thankyou')
+            router.push('/thankyou')
         } catch (error) {
             console.error('Sending contact form failed:', error)
             setErrorMessage('Something went wrong. Please try again or email us directly.')
@@ -44,7 +46,7 @@ const Contactpage = () => {
                     <div className="contact-kicker"><span /> let&apos;s talk</div>
                     <h1 id="contact-title">Bring us your <em>big question.</em></h1>
                     <p>Whether you have feedback, a curious idea, or need a hand getting started, we would love to hear from you.</p>
-                    <NavLink className="contact-back-link" to="/faq">browse common questions <ArrowRight /></NavLink>
+                    <NavLink className="contact-back-link" href="/faq">browse common questions <ArrowRight /></NavLink>
                 </div>
                 <div className="contact-orbit" aria-hidden="true">
                     <span className="contact-orbit-ring contact-orbit-ring-one" />
