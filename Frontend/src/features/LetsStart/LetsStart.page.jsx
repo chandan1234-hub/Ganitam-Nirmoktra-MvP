@@ -1,7 +1,8 @@
+"use client";
 import "./LetsStart.style.css";
 import "katex/dist/katex.min.css";
-import { UserButton, useAuth, useUser } from "@clerk/react";
-import { Link } from "react-router";
+import { UserButton, useAuth, useUser } from '@clerk/nextjs';
+import { Link } from '@/components/ui/NavLink';
 import { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -55,7 +56,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const USER_SYNC_ENDPOINT = import.meta.env.VITE_USER_SYNC_ENDPOINT || "api/user/sync";
+const USER_SYNC_ENDPOINT = process.env.NEXT_PUBLIC_USER_SYNC_ENDPOINT || "api/user/sync";
 const readCachedConversation = (storageKey, maxHistoryChats) => {
   const emptyConversation = { messages: [], historyItems: [], isReload: false };
   if (typeof window === "undefined") return emptyConversation;
@@ -322,7 +323,7 @@ const LetsStartpage = () => {
     try {
       await accountSyncRef.current;
       const authConfig = await getAuthConfig();
-      const endpoint = import.meta.env.VITE_AI_ENDPOINT || "api/solver/solve";
+      const endpoint = process.env.NEXT_PUBLIC_AI_ENDPOINT || "api/solver/solve";
       const response = await ApiClient.post(endpoint, {
         question: trimmedQuestion,
         subject: "mathematics",
@@ -547,7 +548,7 @@ const LetsStartpage = () => {
                               asChild
                               className="text-sm h-8"
                             >
-                              <Link to={subItem.to}>
+                              <Link href={subItem.to}>
                                 <span className="text-base">
                                   {subItem.title}
                                 </span>
