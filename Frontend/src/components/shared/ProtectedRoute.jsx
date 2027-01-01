@@ -1,4 +1,5 @@
-import { SignIn, useAuth } from "@clerk/react";
+"use client";
+import { SignIn, useAuth } from '@clerk/nextjs';
 import { useEffect, useRef, useState } from "react";
 import "./ProtectedRoute.css";
 import PageLoader from "./PageLoader.jsx";
@@ -31,7 +32,6 @@ const ProtectedRoute = ({ children }) => {
     return (
       <main className="protected-route">
         <SignIn
-          routing="hash"
           forceRedirectUrl="/chat"
           appearance={{
             variables: {
