@@ -1,6 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-const isProtectedRoute = createRouteMatcher(['/chat(.*)', '/dashboard(.*)']);
+const isProtectedRoute = createRouteMatcher(['/dashboard(.*)']);
 
 const middleware = process.env.CLERK_SECRET_KEY
   ? clerkMiddleware(async (auth, request) => {
